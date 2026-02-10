@@ -1,0 +1,152 @@
+package com.meizu.cloud.pushsdk;
+
+import android.content.Context;
+import android.content.Intent;
+import com.meizu.cloud.pushinternal.DebugLogger;
+import com.meizu.cloud.pushinternal.R;
+import com.meizu.cloud.pushsdk.base.IntentReceiver;
+import com.meizu.cloud.pushsdk.handler.MzPushMessage;
+import com.meizu.cloud.pushsdk.notification.PushNotificationBuilder;
+import com.meizu.cloud.pushsdk.platform.message.PushSwitchStatus;
+import com.meizu.cloud.pushsdk.platform.message.RegisterStatus;
+import com.meizu.cloud.pushsdk.platform.message.SubAliasStatus;
+import com.meizu.cloud.pushsdk.platform.message.SubTagsStatus;
+import com.meizu.cloud.pushsdk.platform.message.UnRegisterStatus;
+import com.meizu.cloud.pushsdk.util.d;
+
+public abstract class MzPushMessageReceiver extends IntentReceiver {
+    private static final String TAG = "MzPushMessageReceiver";
+
+    @Override // com.meizu.cloud.pushsdk.base.IntentReceiver
+    public void onHandleIntent(Context context, Intent intent) {
+        a.a(context).a(TAG, new com.meizu.cloud.pushsdk.handler.a() { // from class: com.meizu.cloud.pushsdk.MzPushMessageReceiver.1
+            public void a(Context context2, Intent intent2) {
+                DebugLogger.i(MzPushMessageReceiver.TAG, "onMessage Flyme3 " + intent2);
+                MzPushMessageReceiver.this.onMessage(context2, intent2);
+            }
+
+            public void a(Context context2, MzPushMessage mzPushMessage) {
+                DebugLogger.i(MzPushMessageReceiver.TAG, "onNotificationClicked title " + mzPushMessage.getTitle() + "content " + mzPushMessage.getContent() + " selfDefineContentString " + mzPushMessage.getSelfDefineContentString());
+                MzPushMessageReceiver.this.onNotificationClicked(context2, mzPushMessage);
+            }
+
+            public void a(Context context2, PushSwitchStatus pushSwitchStatus) {
+                DebugLogger.i(MzPushMessageReceiver.TAG, "onPushStatus " + pushSwitchStatus);
+                MzPushMessageReceiver.this.onPushStatus(context2, pushSwitchStatus);
+            }
+
+            public void a(Context context2, RegisterStatus registerStatus) {
+                DebugLogger.i(MzPushMessageReceiver.TAG, "onRegisterStatus " + registerStatus);
+                MzPushMessageReceiver.this.onRegisterStatus(context2, registerStatus);
+            }
+
+            public void a(Context context2, SubAliasStatus subAliasStatus) {
+                DebugLogger.i(MzPushMessageReceiver.TAG, "onSubAliasStatus " + subAliasStatus);
+                MzPushMessageReceiver.this.onSubAliasStatus(context2, subAliasStatus);
+            }
+
+            public void a(Context context2, SubTagsStatus subTagsStatus) {
+                DebugLogger.i(MzPushMessageReceiver.TAG, "onSubTagsStatus " + subTagsStatus);
+                MzPushMessageReceiver.this.onSubTagsStatus(context2, subTagsStatus);
+            }
+
+            public void a(Context context2, UnRegisterStatus unRegisterStatus) {
+                DebugLogger.i(MzPushMessageReceiver.TAG, "onUnRegisterStatus " + unRegisterStatus);
+                MzPushMessageReceiver.this.onUnRegisterStatus(context2, unRegisterStatus);
+            }
+
+            public void a(Context context2, String str) {
+                DebugLogger.i(MzPushMessageReceiver.TAG, "onRegister " + str);
+                MzPushMessageReceiver.this.onRegister(context2, str);
+            }
+
+            public void a(Context context2, String str, String str2) {
+                MzPushMessageReceiver.this.onMessage(context2, str, str2);
+                DebugLogger.i(MzPushMessageReceiver.TAG, "receive message " + str + " platformExtra " + str2);
+            }
+
+            public void a(Context context2, boolean z) {
+                DebugLogger.i(MzPushMessageReceiver.TAG, "onUnRegister " + z);
+                MzPushMessageReceiver.this.onUnRegister(context2, z);
+            }
+
+            public void a(PushNotificationBuilder pushNotificationBuilder) {
+                MzPushMessageReceiver.this.onUpdateNotificationBuilder(pushNotificationBuilder);
+            }
+
+            public void b(Context context2, MzPushMessage mzPushMessage) {
+                DebugLogger.i(MzPushMessageReceiver.TAG, "onNotificationArrived title " + mzPushMessage.getTitle() + "content " + mzPushMessage.getContent() + " selfDefineContentString " + mzPushMessage.getSelfDefineContentString());
+                MzPushMessageReceiver.this.onNotificationArrived(context2, mzPushMessage);
+            }
+
+            public void b(Context context2, String str) {
+                MzPushMessageReceiver.this.onMessage(context2, str);
+                DebugLogger.i(MzPushMessageReceiver.TAG, "receive message " + str);
+            }
+
+            public void c(Context context2, MzPushMessage mzPushMessage) {
+                DebugLogger.i(MzPushMessageReceiver.TAG, "onNotificationDeleted title " + mzPushMessage.getTitle() + "content " + mzPushMessage.getContent() + " selfDefineContentString " + mzPushMessage.getSelfDefineContentString());
+                MzPushMessageReceiver.this.onNotificationDeleted(context2, mzPushMessage);
+            }
+
+            public void c(Context context2, String str) {
+                DebugLogger.i(MzPushMessageReceiver.TAG, "onNotifyMessageArrived " + str);
+                MzPushMessageReceiver.this.onNotifyMessageArrived(context2, str);
+            }
+        }).a(intent);
+    }
+
+    public void onMessage(Context context, Intent intent) {
+    }
+
+    public void onMessage(Context context, String str) {
+    }
+
+    public void onMessage(Context context, String str, String str2) {
+    }
+
+    public void onNotificationArrived(Context context, MzPushMessage mzPushMessage) {
+    }
+
+    public void onNotificationClicked(Context context, MzPushMessage mzPushMessage) {
+    }
+
+    public void onNotificationDeleted(Context context, MzPushMessage mzPushMessage) {
+    }
+
+    public void onNotifyMessageArrived(Context context, String str) {
+    }
+
+    public abstract void onPushStatus(Context context, PushSwitchStatus pushSwitchStatus);
+
+    @Override // com.meizu.cloud.pushsdk.base.IntentReceiver, android.content.BroadcastReceiver
+    public void onReceive(Context context, Intent intent) {
+        try {
+            super.onReceive(context, intent);
+        } catch (Exception e) {
+            DebugLogger.e(TAG, "Event core error " + e.getMessage());
+            String packageName = context.getPackageName();
+            d.a(context, packageName, (String) null, (String) null, PushManager.TAG, "MzPushMessageReceiver " + e.getMessage(), 3000);
+        }
+    }
+
+    @Deprecated
+    public void onRegister(Context context, String str) {
+    }
+
+    public abstract void onRegisterStatus(Context context, RegisterStatus registerStatus);
+
+    public abstract void onSubAliasStatus(Context context, SubAliasStatus subAliasStatus);
+
+    public abstract void onSubTagsStatus(Context context, SubTagsStatus subTagsStatus);
+
+    @Deprecated
+    public void onUnRegister(Context context, boolean z) {
+    }
+
+    public abstract void onUnRegisterStatus(Context context, UnRegisterStatus unRegisterStatus);
+
+    public void onUpdateNotificationBuilder(PushNotificationBuilder pushNotificationBuilder) {
+        pushNotificationBuilder.setStatusBarIcon(R.drawable.stat_sys_third_app_notify);
+    }
+}

@@ -1,0 +1,27 @@
+package com.huawei.hms.support.api.client;
+
+import com.huawei.hms.common.internal.Preconditions;
+import com.huawei.hms.support.api.client.Result;
+
+public abstract class ResultConvert<R extends Result, S extends Result> {
+
+    /* loaded from: /data/np/file-convert/202602091032242e2aea39-bc2e-4d7c-b2a7-b22ef2aedfe5/202602091032242e2aea39-bc2e-4d7c-b2a7-b22ef2aedfe5.dex */
+    public class FailPendingResult extends EmptyPendingResult {
+        public FailPendingResult(Status status) {
+            setResult(status);
+        }
+    }
+
+    public final PendingResult newFailedPendingResult(Status status) {
+        Preconditions.checkNotNull(status, "The input status cannot be null");
+        Preconditions.checkArgument(!status.isSuccess(), "The input status must be call with success status");
+        return new FailPendingResult(status);
+    }
+
+    public Status onFailed(Status status) {
+        Preconditions.checkNotNull(status, "The input status cannot be null");
+        return status.getStatusCode() != 0 ? status : Status.CoreException;
+    }
+
+    public abstract PendingResult onSuccess(Result result);
+}

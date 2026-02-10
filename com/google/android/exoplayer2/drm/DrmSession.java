@@ -1,0 +1,71 @@
+package com.google.android.exoplayer2.drm;
+
+import com.google.android.exoplayer2.drm.DrmSessionEventListener;
+import java.io.IOException;
+import java.lang.annotation.Documented;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.util.Map;
+import java.util.UUID;
+
+public interface DrmSession {
+    public static final int STATE_ERROR = 1;
+    public static final int STATE_OPENED = 3;
+    public static final int STATE_OPENED_WITH_KEYS = 4;
+    public static final int STATE_OPENING = 2;
+    public static final int STATE_RELEASED = 0;
+
+    @Documented
+    @Retention(RetentionPolicy.SOURCE)
+    /* loaded from: /data/np/file-convert/202602091032242e2aea39-bc2e-4d7c-b2a7-b22ef2aedfe5/202602091032242e2aea39-bc2e-4d7c-b2a7-b22ef2aedfe5.dex */
+    public @interface State {
+    }
+
+    void acquire(DrmSessionEventListener.EventDispatcher eventDispatcher);
+
+    DrmSessionException getError();
+
+    ExoMediaCrypto getMediaCrypto();
+
+    byte[] getOfflineLicenseKeySetId();
+
+    UUID getSchemeUuid();
+
+    int getState();
+
+    boolean playClearSamplesWithoutKeys();
+
+    Map<String, String> queryKeyStatus();
+
+    void release(DrmSessionEventListener.EventDispatcher eventDispatcher);
+
+    /* renamed from: com.google.android.exoplayer2.drm.DrmSession$-CC  reason: invalid class name */
+    /* loaded from: /data/np/file-convert/202602091032242e2aea39-bc2e-4d7c-b2a7-b22ef2aedfe5/202602091032242e2aea39-bc2e-4d7c-b2a7-b22ef2aedfe5.dex */
+    public final /* synthetic */ class CC {
+        public static boolean $default$playClearSamplesWithoutKeys(DrmSession _this) {
+            return false;
+        }
+
+        public static void replaceSession(DrmSession previousSession, DrmSession newSession) {
+            if (previousSession == newSession) {
+                return;
+            }
+            if (newSession != null) {
+                newSession.acquire(null);
+            }
+            if (previousSession != null) {
+                previousSession.release(null);
+            }
+        }
+    }
+
+    /* loaded from: /data/np/file-convert/202602091032242e2aea39-bc2e-4d7c-b2a7-b22ef2aedfe5/202602091032242e2aea39-bc2e-4d7c-b2a7-b22ef2aedfe5.dex */
+    public static class DrmSessionException extends IOException {
+        public final int errorCode;
+
+        public DrmSessionException(Throwable cause, int errorCode) {
+            super(cause);
+            this.errorCode = errorCode;
+        }
+    }
+}

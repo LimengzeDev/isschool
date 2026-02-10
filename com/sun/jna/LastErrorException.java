@@ -1,0 +1,39 @@
+package com.sun.jna;
+
+public class LastErrorException extends RuntimeException {
+    private static final long serialVersionUID = 1;
+    private int errorCode;
+
+    private static String formatMessage(int i) {
+        if (Platform.isWindows()) {
+            return "GetLastError() returned " + i;
+        }
+        return "errno was " + i;
+    }
+
+    private static String parseMessage(String str) {
+        try {
+            return formatMessage(Integer.parseInt(str));
+        } catch (NumberFormatException unused) {
+            return str;
+        }
+    }
+
+    public LastErrorException(String str) {
+        super(parseMessage(str.trim()));
+        try {
+            this.errorCode = Integer.parseInt(str.startsWith("[") ? str.substring(1, str.indexOf("]")) : str);
+        } catch (NumberFormatException unused) {
+            this.errorCode = -1;
+        }
+    }
+
+    public int getErrorCode() {
+        return this.errorCode;
+    }
+
+    public LastErrorException(int i) {
+        super(formatMessage(i));
+        this.errorCode = i;
+    }
+}

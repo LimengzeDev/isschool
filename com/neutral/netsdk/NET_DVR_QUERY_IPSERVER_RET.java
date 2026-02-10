@@ -1,0 +1,6 @@
+package com.neutral.netsdk;
+
+public class NET_DVR_QUERY_IPSERVER_RET extends NET_DVR_ADDR_QUERY_RET {
+    public byte[] szDevIP = new byte[48];
+    public int wCmdPort;
+}

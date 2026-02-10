@@ -1,0 +1,12 @@
+package com.company.NetSDK;
+
+import java.io.Serializable;
+
+public class ALARM_MOTIONDETECT_INFO implements Serializable {
+    private static final long serialVersionUID = 1;
+    public double PTS;
+    public NET_TIME_EX UTC = new NET_TIME_EX();
+    public int nChannelID;
+    public int nEventAction;
+    public int nEventID;
+}

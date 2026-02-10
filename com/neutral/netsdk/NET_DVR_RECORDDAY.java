@@ -1,0 +1,6 @@
+package com.neutral.netsdk;
+
+public class NET_DVR_RECORDDAY {
+    public byte byRecordType;
+    public int wAllDayRecord;
+}
